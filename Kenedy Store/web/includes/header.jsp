@@ -1,4 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
+<c:set var="user" value="${sessionScope.user}" />
 
 <header class="header">
 
@@ -36,11 +38,29 @@
 
             <div>
 
-                <a href="login.jsp">Đăng nhập</a>
+                <c:choose>
 
-                <br>
+                    <c:when test="${not empty user}">
 
-                <a href="register.jsp">Đăng ký</a>
+                        <strong>${user.fullName}</strong>
+
+                        <br>
+
+                        <a href="LogoutServlet">Đăng xuất</a>
+
+                    </c:when>
+
+                    <c:otherwise>
+
+                        <a href="login.jsp">Đăng nhập</a>
+
+                        <br>
+
+                        <a href="register.jsp">Đăng ký</a>
+
+                    </c:otherwise>
+
+                </c:choose>
 
             </div>
 
@@ -64,11 +84,17 @@
 
         <div class="header-item">
 
-            <img src="assets/img/cart.png">
+            <a href="CartServlet?action=view" class="cart-link">
 
-            <a href="cart.jsp">
+                <div class="cart-icon">
 
-                Giỏ hàng
+                    <img src="assets/img/cart.png" alt="Cart">
+
+                    <span class="cart-count">
+                        ${empty sessionScope.cartCount ? '0' : sessionScope.cartCount}
+                    </span>
+
+                </div>
 
             </a>
 

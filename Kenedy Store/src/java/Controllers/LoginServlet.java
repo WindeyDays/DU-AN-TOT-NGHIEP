@@ -37,6 +37,7 @@ public class LoginServlet extends HttpServlet {
                 }
                 HttpSession session = request.getSession();
                 session.setAttribute("user", users);
+                session.setMaxInactiveInterval(30 * 60);
                 if (users.getRoleID() == 1) {
                     response.sendRedirect("admin.jsp");
                 } else if (users.getRoleID() == 2) {
