@@ -1,0 +1,97 @@
+/* staff-login.css
+   Trang đăng nhập nội bộ (Admin/Nhân viên). Không cần đẹp mắt như trang khách hàng —
+   chỉ cần rõ ràng, dễ đọc, nhẹ, không hiệu ứng thừa. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef0f3;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 340px;
+    background: #ffffff;
+    border: 1px solid #d7dae0;
+    border-radius: 4px;
+    padding: 32px 28px;
+}
+
+.login-box h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: #667085;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input {
+    padding: 8px 10px;
+    margin-bottom: 16px;
+    border: 1px solid #c7ccd4;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus {
+    outline: 2px solid #2f5fa3;
+    outline-offset: 1px;
+    border-color: #2f5fa3;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background: #2f5fa3;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #274d87;
+}
+
+.error-msg {
+    background: #fdecec;
+    border: 1px solid #f3b4b4;
+    color: #a02020;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.note {
+    margin: 20px 0 0;
+    font-size: 12px;
+    color: #8a92a3;
+    text-align: center;
+}

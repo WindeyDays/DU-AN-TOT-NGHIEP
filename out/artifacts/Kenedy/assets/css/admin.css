@@ -1,0 +1,239 @@
+/* admin.css
+   Dùng chung cho khu vực Quản trị & Nhân viên. Ưu tiên rõ ràng, dễ đọc, dễ bảo trì —
+   không cần "đẹp" như phần khách hàng. Không hiệu ứng, không animation, không font lạ. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #1f2430;
+    background: #f5f6f8;
+}
+
+a {
+    color: #2f5fa3;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Thanh trên cùng */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1f2430;
+    color: #fff;
+    padding: 10px 20px;
+}
+
+.topbar a {
+    color: #cfd6e4;
+}
+
+.topbar-title {
+    font-weight: 700;
+}
+
+.topbar-nav {
+    display: flex;
+    gap: 18px;
+}
+
+.topbar-nav a {
+    color: #cfd6e4;
+    font-size: 13px;
+}
+
+.topbar-nav a:hover {
+    color: #fff;
+}
+
+/* Nội dung chính */
+.content {
+    padding: 20px;
+}
+
+.toolbar {
+    margin-bottom: 14px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #2f5fa3;
+    color: #fff !important;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #274d87;
+    text-decoration: none;
+}
+
+/* Bảng dữ liệu */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #dde1e8;
+}
+
+.data-table th,
+.data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eaecf0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table th {
+    background: #eef0f3;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #4a5064;
+}
+
+.data-table tbody tr:hover {
+    background: #f7f9fc;
+}
+
+.empty-row {
+    text-align: center;
+    color: #8a92a3;
+    padding: 20px;
+}
+
+.actions a {
+    margin-right: 10px;
+    font-size: 13px;
+}
+
+.link-danger {
+    color: #a02020;
+}
+
+/* Trạng thái */
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #e6f4ea;
+    color: #1e7a34;
+}
+
+.status-inactive {
+    background: #fdecec;
+    color: #a02020;
+}
+
+/* Form sửa tài khoản */
+.edit-form {
+    background: #fff;
+    border: 1px solid #dde1e8;
+    max-width: 480px;
+    padding: 20px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.form-row label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5064;
+    margin-bottom: 4px;
+}
+
+.form-row input,
+.form-row select {
+    padding: 7px 9px;
+    border: 1px solid #c7ccd4;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.locked-note {
+    color: #8a92a3;
+    font-size: 12px;
+}
+
+/* Tab lọc trạng thái (dùng ở trang Đơn hàng) */
+.filter-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.filter-tabs a {
+    padding: 6px 12px;
+    border: 1px solid #dde1e8;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 13px;
+    color: #4a5064;
+}
+
+.filter-tabs a.active {
+    background: #2f5fa3;
+    border-color: #2f5fa3;
+    color: #fff !important;
+}
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    border: 1px solid #c7ccd4;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-small:hover {
+    background: #f0f2f5;
+}
+
+.btn-small.danger {
+    color: #a02020;
+    border-color: #f3b4b4;
+}
+
+/* Thông báo lỗi */
+.alert-error {
+    background: #fdecec;
+    border: 1px solid #f3b4b4;
+    color: #a02020;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+}

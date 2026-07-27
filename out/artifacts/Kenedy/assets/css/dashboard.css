@@ -1,0 +1,60 @@
+/* dashboard.css
+   Chỉ chứa phần riêng của Dashboard (lưới thẻ số liệu). Layout chung (topbar, màu nền, font)
+   đã nằm ở admin.css và được load kèm. */
+
+.stat-section {
+    margin-bottom: 24px;
+}
+
+.stat-section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #4a5064;
+    margin: 0 0 10px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #fff;
+    border: 1px solid #dde1e8;
+    border-radius: 4px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+}
+
+a.stat-card:hover {
+    border-color: #2f5fa3;
+    text-decoration: none;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1f2430;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #667085;
+}
+
+/* Thẻ quan trọng nhất (đơn hàng chờ xử lý) - nổi bật hơn các thẻ còn lại */
+.stat-card.highlight {
+    border: 1px solid #2f5fa3;
+    background: #eef3fb;
+}
+
+.stat-card.highlight .stat-value {
+    color: #2f5fa3;
+}

@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="Kenedy" />
+    </artifacts-to-build>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="34118d22-37e6-4269-9a84-d01fc3b7f8d3" name="Changes" comment="Check" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="c9aa8478-ece4-4221-8565-61b8b808027b" value="" />
+    </colors>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Servlet" />
+        <option value="Jsp File" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Merge.Settings">
+    <option name="BRANCH" value="Du-an-tot-nghiep/v0.4" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="v0.5" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;guavaism&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/WindeyDays/DU-AN-TOT-NGHIEP.git&quot;,
+    &quot;accountId&quot;: &quot;327d58fa-20b5-46cb-b1a8-bc5cb92378a3&quot;
+  }
+}</component>
+  <component name="LogFilters">
+    <option name="FILTER_ERRORS" value="false" />
+    <option name="FILTER_WARNINGS" value="false" />
+    <option name="FILTER_INFO" value="false" />
+    <option name="FILTER_DEBUG" value="false" />
+    <option name="CUSTOM_FILTER" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3GIQcUZipc0A16zDphAXFmm5BRb" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Tomcat Server.Tomcat 10.1.56.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "v0.4",
+    "git.auto.fetch.suggestion.counter": "3",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/admin/Desktop/kenedy/web/assets/js",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/Dell/Desktop/kenedy/src/Main.java",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "sqlserver"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\admin\Desktop\kenedy\web\assets\js" />
+      <recent name="C:\Users\admin\Desktop\kenedy\web\includes" />
+      <recent name="C:\Users\admin\Desktop\kenedy\web" />
+      <recent name="C:\Users\admin\Desktop\kenedy\web\assets\css" />
+      <recent name="C:\Users\Dell\Desktop\kenedy\web\assets\css" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Dell\Desktop\kenedy\web\assets\img" />
+      <recent name="C:\Users\Dell\Desktop\kenedy\web" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="configurationStatuses">
+      <map>
+        <entry key="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory">
+          <value>
+            <map>
+              <entry key="Tomcat 10.1.56" value="STOPPED" />
+            </map>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="RunManager">
+    <configuration name="Tomcat 10.1.56" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 10.1.56" ALTERNATIVE_JRE_ENABLED="true" ALTERNATIVE_JRE_PATH="21" nameIsGenerated="true">
+      <option name="OPEN_IN_BROWSER_URL" value="http://localhost:8080/Kenedy/" />
+      <option name="UPDATING_POLICY" value="restart-server" />
+      <deployment>
+        <artifact name="Kenedy">
+          <settings>
+            <option name="CONTEXT_PATH" value="/Kenedy" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="bd727c4f-cdd3-4de4-9e2a-1a48b5913341" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="64939" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Profile">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="Kenedy" />
+        </option>
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.337" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.337" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="StructureViewState">
+    <option name="selectedTab" value="JSP" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="34118d22-37e6-4269-9a84-d01fc3b7f8d3" name="Changes" comment="" />
+      <created>1783656683541</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1783656683541</updated>
+      <workItem from="1783656687559" duration="16682000" />
+      <workItem from="1783683659404" duration="244000" />
+      <workItem from="1783684760142" duration="52000" />
+      <workItem from="1783685025565" duration="3000" />
+      <workItem from="1783685041376" duration="140000" />
+      <workItem from="1783685195248" duration="206000" />
+      <workItem from="1783685412704" duration="1367000" />
+      <workItem from="1783687074837" duration="84000" />
+      <workItem from="1783687171210" duration="201000" />
+      <workItem from="1783743746231" duration="509000" />
+      <workItem from="1783758553433" duration="132000" />
+      <workItem from="1783776435644" duration="541000" />
+      <workItem from="1783782561224" duration="124000" />
+      <workItem from="1783788622172" duration="100000" />
+      <workItem from="1783789704304" duration="759000" />
+      <workItem from="1783830229166" duration="379000" />
+      <workItem from="1783831099389" duration="37000" />
+      <workItem from="1783865183640" duration="226000" />
+      <workItem from="1783873942707" duration="2050000" />
+      <workItem from="1783904904022" duration="747000" />
+      <workItem from="1783905662340" duration="174000" />
+      <workItem from="1783905852840" duration="86000" />
+      <workItem from="1783909472801" duration="7487000" />
+      <workItem from="1783949700621" duration="231000" />
+      <workItem from="1783949943432" duration="223000" />
+      <workItem from="1783950175661" duration="269000" />
+      <workItem from="1783950456412" duration="605000" />
+      <workItem from="1783951073096" duration="451000" />
+      <workItem from="1783951533590" duration="236000" />
+      <workItem from="1783951782831" duration="167000" />
+      <workItem from="1783951962571" duration="249000" />
+      <workItem from="1783952224831" duration="70000" />
+      <workItem from="1783952305511" duration="245000" />
+      <workItem from="1783952559322" duration="98000" />
+      <workItem from="1783952666242" duration="356000" />
+      <workItem from="1783953034244" duration="2163000" />
+      <workItem from="1783955222365" duration="496000" />
+      <workItem from="1783955731644" duration="36000" />
+      <workItem from="1783956119076" duration="15000" />
+      <workItem from="1783956143293" duration="716000" />
+      <workItem from="1783956879967" duration="668000" />
+      <workItem from="1783957564406" duration="105000" />
+      <workItem from="1783957683291" duration="338000" />
+      <workItem from="1783958033429" duration="559000" />
+      <workItem from="1783958609231" duration="97000" />
+      <workItem from="1783960495975" duration="4000" />
+      <workItem from="1784035899138" duration="343000" />
+      <workItem from="1784082925897" duration="372000" />
+      <workItem from="1784088399538" duration="397000" />
+      <workItem from="1784099173307" duration="2000" />
+      <workItem from="1784171287515" duration="2205000" />
+      <workItem from="1784177613664" duration="21639000" />
+      <workItem from="1784209283961" duration="2531000" />
+      <workItem from="1784249148217" duration="932000" />
+      <workItem from="1784256557386" duration="1090000" />
+      <workItem from="1784257668392" duration="419000" />
+      <workItem from="1784258365138" duration="978000" />
+      <workItem from="1784290791416" duration="546000" />
+      <workItem from="1784291368720" duration="103000" />
+      <workItem from="1784291490074" duration="205000" />
+      <workItem from="1784291715010" duration="38000" />
+      <workItem from="1784346619699" duration="38000" />
+      <workItem from="1784521430860" duration="2308000" />
+      <workItem from="1784531145876" duration="805000" />
+      <workItem from="1784543863508" duration="1368000" />
+      <workItem from="1784545292101" duration="7574000" />
+      <workItem from="1784618105536" duration="254000" />
+      <workItem from="1784618387759" duration="1864000" />
+      <workItem from="1784689194465" duration="90000" />
+      <workItem from="1784689315724" duration="4746000" />
+      <workItem from="1784704492927" duration="919000" />
+      <workItem from="1784705447172" duration="12159000" />
+      <workItem from="1784721116471" duration="943000" />
+      <workItem from="1784722076438" duration="647000" />
+      <workItem from="1784736766036" duration="2019000" />
+      <workItem from="1784778506654" duration="2559000" />
+      <workItem from="1784783268638" duration="69000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Check" />
+    <option name="LAST_COMMIT_MESSAGE" value="Check" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

@@ -1,0 +1,220 @@
+/* =========================================================
+   KENNEDY STORE — Register CSS
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Playfair+Display:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #16161c;
+    --paper: #ffffff;
+    --mist: #f4f4f7;
+    --line: #e4e4ea;
+    --text: #26262e;
+    --text-muted: #7a7a86;
+    --accent: #d3242c;
+    --accent-dark: #9c1a20;
+    --accent-soft: #fdecec;
+    --radius-sm: 6px;
+    --radius-lg: 16px;
+    --shadow-card: 0 1px 2px rgba(20,20,30,.06), 0 8px 20px -12px rgba(20,20,30,.18);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Be Vietnam Pro', -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   KHUNG CHÍNH TRANG ĐĂNG KÝ
+   ========================================================= */
+.auth-wrap {
+    min-height: calc(100vh - 200px);
+    background: var(--mist);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 36px 34px 30px;
+}
+
+/* Header Form Đăng ký */
+.auth-head {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.auth-head .mark {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 900;
+    font-size: 24px;
+    transform: scaleY(1.06) scaleX(.95);
+    display: inline-block;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+}
+
+.auth-head .mark span {
+    color: var(--accent);
+}
+
+.auth-head h1 {
+    font-size: 19px;
+    margin: 14px 0 6px;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.auth-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   FORM INPUTS & LABELS
+   ========================================================= */
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.field label .req {
+    color: var(--accent);
+}
+
+.field input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fbfbfc;
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.field input:focus {
+    border-color: var(--accent);
+    background: #fff;
+    outline: none;
+}
+
+/* Mật khẩu & Xác nhận mật khẩu nằm trên 1 hàng */
+.field-row {
+    display: flex;
+    gap: 12px;
+}
+
+.field-row .field {
+    flex: 1;
+}
+
+.field-hint {
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: -8px;
+    margin-bottom: 12px;
+}
+
+/* Dynamic error message từ backend */
+.form-error {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    border: 1px solid #f6c8c8;
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* Checkbox điều khoản */
+.form-row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2px 0 20px;
+    font-size: 13px;
+}
+
+.checkbox-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.checkbox-line input {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.link-accent {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-accent:hover {
+    text-decoration: underline;
+}
+
+/* Nút Đăng ký đỏ tràn viền */
+.btn-primary {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+/* Dòng Đăng nhập ngay ở chân card */
+.auth-foot {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 20px;
+}
+
+/* Responsive màn hình nhỏ */
+@media (max-width: 640px) {
+    .field-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
