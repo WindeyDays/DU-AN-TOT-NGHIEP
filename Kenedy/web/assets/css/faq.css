@@ -1,0 +1,122 @@
+/* =========================================================
+   KENNEDY STORE — faq.css
+   Style riêng cho trang Câu hỏi thường gặp (faq.jsp)
+   ========================================================= */
+
+.faq-page{
+  max-width:860px;
+  margin:0 auto;
+  padding:28px 20px 60px;
+}
+.faq-head{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:24px;
+}
+.faq-head .mascot{
+  width:52px;height:52px;
+  flex-shrink:0;
+}
+.faq-title{
+  font-family:'Playfair Display',serif;
+  font-weight:800;
+  font-size:26px;
+  letter-spacing:.3px;
+  color:var(--text);
+  margin:0;
+  text-transform:uppercase;
+}
+
+.faq-list{display:flex;flex-direction:column;gap:10px;}
+.faq-item{
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  background:#fff;
+}
+.faq-question{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 18px;
+  background:var(--mist);
+  border:none;
+  text-align:left;
+  cursor:pointer;
+  transition:background .15s ease;
+}
+.faq-question:hover{background:var(--mist-dark);}
+.faq-item.is-open .faq-question{background:var(--accent-soft);}
+
+.faq-number{
+  width:28px;height:28px;
+  border-radius:50%;
+  background:var(--ink);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.faq-item.is-open .faq-number{background:var(--accent);}
+
+.faq-question-text{
+  flex:1;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--text);
+}
+.faq-item.is-open .faq-question-text{color:var(--accent-dark);}
+
+.faq-chevron{
+  width:18px;height:18px;
+  color:var(--text-muted);
+  flex-shrink:0;
+  transition:transform .2s ease;
+}
+.faq-item.is-open .faq-chevron{transform:rotate(180deg);color:var(--accent);}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .25s ease;
+}
+.faq-answer-inner{
+  padding:4px 18px 18px 62px;
+  font-size:14px;
+  line-height:1.7;
+  color:var(--text-muted);
+}
+
+.faq-contact-cta{
+  margin-top:36px;
+  padding:26px;
+  border-radius:var(--radius-lg);
+  background:var(--ink);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.faq-contact-cta p{margin:0;font-size:14px;color:#c7c7cf;}
+.faq-contact-cta strong{display:block;font-size:16px;color:#fff;margin-bottom:4px;}
+.faq-contact-cta a{
+  background:var(--accent);
+  color:#fff;
+  font-weight:700;
+  font-size:13.5px;
+  padding:12px 22px;
+  border-radius:var(--radius-sm);
+  white-space:nowrap;
+  transition:background .15s ease;
+}
+.faq-contact-cta a:hover{background:var(--accent-dark);}
+
+@media (max-width:560px){
+  .faq-answer-inner{padding-left:18px;}
+  .faq-contact-cta{flex-direction:column;align-items:flex-start;}
+}

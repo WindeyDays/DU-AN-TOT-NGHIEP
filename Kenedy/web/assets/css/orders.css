@@ -1,0 +1,212 @@
+/* Container căn giữa trang */
+.orders-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 65vh;
+}
+
+/* Header trang: Tiêu đề bên trái - Nút giỏ hàng bên phải */
+.orders-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.orders-page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+}
+
+/* Nút quay lại giỏ hàng */
+.btn-back-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: #ffffff;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.btn-back-cart:hover {
+    background-color: #f8f9fa;
+    border-color: #ccc;
+    color: #d3242c;
+    transform: translateY(-1px);
+}
+
+.btn-back-cart svg {
+    color: currentColor;
+}
+
+/* KHU VỰC ĐƠN HÀNG TRỐNG (CĂN GIỮA VÀ GIỚI HẠN KÍCH THƯỚC ẢNH) */
+.orders-empty {
+    text-align: center;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-icon-wrap {
+    width: 220px;
+    height: 220px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-icon-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.orders-empty h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.continue-btn {
+    display: inline-block;
+    color: #0066cc;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.continue-btn:hover {
+    text-decoration: underline;
+    color: #004499;
+}
+
+/* ============================================================
+   TRANG CHI TIẾT ĐƠN HÀNG (order-detail.jsp)
+   ============================================================ */
+.orders-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.order-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.order-detail-head h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.order-status.status-pending    { background: #fff3cd; color: #8a6d00; }
+.order-status.status-confirmed  { background: #d6ebff; color: #0b5fa5; }
+.order-status.status-shipping   { background: #e0d6ff; color: #5a2ea6; }
+.order-status.status-completed  { background: #d4f4e2; color: #178a4c; }
+.order-status.status-cancelled  { background: #fde0e0; color: #c0392b; }
+.order-status.status-unknown    { background: #eee; color: #666; }
+
+.order-meta {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+}
+
+.order-meta p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #444;
+}
+
+.order-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+}
+
+.order-detail-table th,
+.order-detail-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.order-detail-table thead th {
+    background: #f7f7f7;
+    font-weight: 600;
+    color: #333;
+}
+
+.order-detail-table tfoot td {
+    font-weight: 700;
+    color: #111;
+    border-top: 2px solid #ddd;
+    border-bottom: none;
+}
+
+.order-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    background: #fff;
+    border: 1px solid #d3242c;
+    color: #d3242c;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background: #d3242c;
+    color: #fff;
+}
+
+.back-link {
+    font-size: 14px;
+    color: #555;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #d3242c;
+    text-decoration: underline;
+}

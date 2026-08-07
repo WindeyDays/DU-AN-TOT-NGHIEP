@@ -1,0 +1,141 @@
+/* =========================================================
+   notifications.css — chuông thông báo dùng chung.
+   Nạp trực tiếp bên trong includes/notif-bell.jsp (không phải
+   trong <head> từng trang) nên hoạt động được ở CẢ site khách
+   hàng (dùng common.css) LẪN khu Admin/Nhân viên (dùng admin.css,
+   không có biến CSS của common.css) mà không cần sửa từng trang.
+   Dùng màu cứng thay vì var(--...) vì admin.css không định nghĩa
+   các biến đó.
+   ========================================================= */
+
+.notif-bell{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  margin-right:4px;
+}
+.notif-bell-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;height:34px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  color:#fff;
+  border-radius:50%;
+  transition:background .15s ease;
+}
+.notif-bell-btn:hover{background:rgba(255,255,255,.12);}
+.notif-bell-btn svg{width:20px;height:20px;}
+.notif-bell-badge{
+  position:absolute;
+  top:2px; right:2px;
+  min-width:16px; height:16px;
+  padding:0 4px;
+  border-radius:999px;
+  background:#d3242c;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  line-height:16px;
+  text-align:center;
+}
+
+.notif-dropdown{
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  width:340px;
+  max-width:88vw;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 12px 32px -8px rgba(20,20,30,.35), 0 2px 8px rgba(20,20,30,.12);
+  overflow:hidden;
+  z-index:200;
+}
+.notif-dropdown-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  border-bottom:1px solid #e4e4ea;
+  font-size:14px;
+  font-weight:700;
+  color:#26262e;
+}
+.notif-mark-all{
+  background:none;
+  border:none;
+  color:#d3242c;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  padding:0;
+}
+.notif-mark-all:hover{text-decoration:underline;}
+
+.notif-dropdown-list{
+  max-height:360px;
+  overflow-y:auto;
+}
+.notif-empty{
+  padding:24px 14px;
+  text-align:center;
+  color:#7a7a86;
+  font-size:13px;
+  margin:0;
+}
+.notif-item{
+  display:block;
+  padding:12px 14px;
+  border-bottom:1px solid #ececf1;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .12s ease;
+}
+.notif-item:last-child{border-bottom:none;}
+.notif-item:hover{background:#f4f4f7;}
+.notif-item.is-unread{background:#fdecec;}
+.notif-item.is-unread:hover{background:#fbdede;}
+.notif-item-title{
+  margin:0 0 3px;
+  font-size:13.5px;
+  font-weight:700;
+  color:#26262e;
+}
+.notif-item-content{
+  margin:0 0 4px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:#7a7a86;
+}
+.notif-item-time{
+  font-size:11px;
+  color:#9c9ca8;
+}
+
+.notif-dropdown-footer{
+  display:block;
+  text-align:center;
+  padding:10px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#d3242c;
+  border-top:1px solid #e4e4ea;
+  text-decoration:none;
+  background:#fafafa;
+}
+.notif-dropdown-footer:hover{background:#f4f4f7;}
+
+@media (max-width:640px){
+  .notif-dropdown{
+    position:fixed;
+    top:60px;
+    right:8px;
+    left:8px;
+    width:auto;
+    max-width:none;
+  }
+}

@@ -1,0 +1,306 @@
+/* home.css
+   Style dành riêng cho home.jsp: Carousel banner, dải poster, khối khuyến mãi & lưới sản phẩm. */
+
+/* =========================================================
+   BANNER / CAROUSEL
+   ========================================================= */
+.banner {
+    max-width: var(--container);
+    margin: 24px auto;
+    padding: 0 20px;
+}
+.banner-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 1120/420;
+    background: var(--mist);
+    border: 1px solid var(--line);
+}
+.banner-slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity .5s ease;
+    padding: 32px;
+    text-align: center;
+}
+.banner-slide.is-active, .banner-slide.active { opacity: 1; }
+.banner-slide .ph-icon { width: 56px; height: 56px; color: #c6c6d1; }
+.banner-slide .ph-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #54545f;
+}
+.banner-slide .ph-sub { font-size: 13px; color: #9a9aa5; max-width: 420px; }
+.banner-edit-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(22,22,28,.82);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: flex; align-items: center; gap: 6px;
+    letter-spacing: .2px;
+}
+.banner-edit-tag svg { width: 13px; height: 13px; }
+
+.banner-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    transition: background .15s ease, transform .15s ease;
+    z-index: 5;
+}
+.banner-nav:hover { background: #fff; transform: translateY(-50%) scale(1.06); }
+.banner-nav.prev { left: 16px; }
+.banner-nav.next { right: 16px; }
+.banner-nav svg { width: 20px; height: 20px; color: var(--ink); }
+
+.banner-dots {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px;
+}
+.banner-dots button, .banner-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: none; background: rgba(20,20,30,.25);
+    padding: 0;
+    cursor: pointer;
+    transition: background .15s ease, width .15s ease;
+}
+.banner-dots button.is-active, .banner-dot.active {
+    background: var(--ink);
+    width: 22px;
+    border-radius: 5px;
+}
+
+/* Dải thumbnail poster chọn banner */
+.poster-strip {
+    max-width: var(--container);
+    margin: 14px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.poster-thumb {
+    border: none; padding: 0;
+    aspect-ratio: 16/8;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--mist);
+    border: 3px solid transparent;
+    cursor: pointer;
+    position: relative;
+    transition: border-color .15s ease, transform .15s ease;
+    display: flex; align-items: center; justify-content: center;
+    color: #b5b5c0;
+}
+.poster-thumb svg { width: 22px; height: 22px; }
+.poster-thumb:hover { transform: translateY(-2px); }
+.poster-thumb.is-active {
+    border-color: #8a3bd6;
+    box-shadow: 0 0 0 3px rgba(138,59,214,.18);
+}
+.poster-thumb .thumb-label {
+    position: absolute; bottom: 6px; left: 8px;
+    font-size: 10.5px; font-weight: 600;
+    color: #8f8f9a;
+}
+
+/* =========================================================
+   PROMO BAND (KHỐI KHUYẾN MÃI)
+   ========================================================= */
+.promo-band, .promo-section {
+    max-width: var(--container);
+    margin: 22px auto;
+    padding: 0 20px;
+}
+.promo-band-inner {
+    position: relative;
+    overflow: hidden;
+    background: #070b14;
+    border-radius: var(--radius-lg);
+    padding: 26px 26px 28px;
+}
+.promo-band-inner::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+            linear-gradient(115deg, transparent 30%, rgba(45,140,255,.35) 45%, rgba(58,220,180,.45) 50%, rgba(45,140,255,.35) 55%, transparent 68%),
+            linear-gradient(115deg, transparent 45%, rgba(45,140,255,.22) 58%, rgba(58,220,180,.28) 62%, rgba(45,140,255,.22) 66%, transparent 78%),
+            linear-gradient(115deg, transparent 8%, rgba(45,140,255,.18) 18%, rgba(58,220,180,.22) 22%, rgba(45,140,255,.18) 26%, transparent 38%);
+    filter: blur(2px);
+    pointer-events: none;
+}
+.promo-band-inner > * { position: relative; z-index: 1; }
+
+.promo-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: .3px;
+    color: #fff;
+    margin: 0 0 20px;
+    display: flex; align-items: center; gap: 10px;
+    text-shadow:
+            0 0 6px rgba(255,255,255,.5),
+            0 0 14px rgba(214,84,255,.85),
+            0 0 26px rgba(122,92,255,.7),
+            0 0 40px rgba(60,220,255,.5);
+}
+.promo-title svg {
+    width: 22px; height: 22px;
+    color: #8fe7ff;
+    filter: drop-shadow(0 0 8px rgba(122,220,255,.9));
+}
+
+/* =========================================================
+   PRODUCT SECTIONS & CARDS
+   ========================================================= */
+.product-section, .category-section {
+    max-width: var(--container);
+    margin: 22px auto;
+    padding: 0 20px;
+}
+.product-section-inner {
+    background: var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+}
+.product-section.alt .product-section-inner { background: var(--mist); }
+
+.section-head, .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.section-title, .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: .3px;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0;
+}
+.product-section.alt .section-title { color: var(--ink); }
+
+.section-link, .see-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d8d8e0;
+    display: flex; align-items: center; gap: 4px;
+    flex-shrink: 0;
+    transition: color .15s ease;
+}
+.section-link:hover, .see-all:hover { color: var(--accent); }
+.product-section.alt .section-link { color: var(--text-muted); }
+.section-link svg { width: 14px; height: 14px; }
+
+/* Grid Sản Phẩm */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+.product-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-pop); }
+
+.product-thumb, .product-image {
+    position: relative;
+    aspect-ratio: 1/1;
+    background: var(--mist-dark);
+    display: flex; align-items: center; justify-content: center;
+    color: #b5b5c0;
+}
+.product-thumb svg { width: 34px; height: 34px; }
+
+.badge-sale, .discount-badge {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.product-body, .product-info {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+.product-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    min-height: 37px;
+}
+.product-price-row, .product-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.price-now, .price-current {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 15px;
+}
+.price-old, .price-original {
+    color: #b5b5bf;
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+.btn-add, .add-to-cart-btn {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .15s ease;
+    cursor: pointer;
+}
+.btn-add:hover, .add-to-cart-btn:hover { background: var(--accent); }
+.btn-add svg { width: 16px; height: 16px; }
+
+/* Responsive riêng cho Home */
+@media (max-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .banner-slide .ph-title { font-size: 17px; }
+}

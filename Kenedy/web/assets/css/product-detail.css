@@ -1,0 +1,337 @@
+/* =========================================================
+   KENNEDY STORE — product-detail.css
+   Style riêng cho trang chi tiết sản phẩm (product-detail.jsp)
+   Dùng chung biến màu/token đã khai báo trong style.css (:root)
+   ========================================================= */
+
+.pd-page{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:20px 20px 60px;
+}
+.pd-layout{
+  display:grid;
+  grid-template-columns:110px 1fr 1fr;
+  gap:24px;
+  align-items:start;
+}
+
+/* ---------- GALLERY ---------- */
+.pd-thumbs{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.pd-thumb{
+  aspect-ratio:1/1;
+  border-radius:var(--radius-sm);
+  border:2px solid var(--line);
+  background:var(--mist);
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:#b5b5c0;
+  padding:0;
+  transition:border-color .15s ease;
+}
+.pd-thumb svg{width:26px;height:26px;}
+.pd-thumb:hover{border-color:#c7c7d1;}
+.pd-thumb.is-active{border-color:var(--accent);}
+
+.pd-main-image{
+  aspect-ratio:1/1;
+  border-radius:var(--radius-lg);
+  border:1px solid var(--line);
+  background:var(--mist);
+  display:flex;align-items:center;justify-content:center;
+  color:#b5b5c0;
+  overflow:hidden;
+}
+.pd-main-image svg{width:64px;height:64px;}
+
+/* ---------- INFO ---------- */
+.pd-info{display:flex;flex-direction:column;}
+.pd-name{
+  font-family:'Playfair Display',serif;
+  font-weight:800;
+  font-size:24px;
+  line-height:1.35;
+  color:var(--text);
+  margin:0 0 12px;
+}
+
+.pd-meta{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:13.5px;
+  color:var(--text-muted);
+  margin-bottom:16px;
+}
+.pd-stars{display:inline-flex;gap:2px;color:#f5a623;}
+.pd-stars svg{width:15px;height:15px;}
+.pd-meta .divider{color:var(--line);}
+
+.pd-price-row{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.pd-price-now{font-size:28px;font-weight:800;color:var(--accent);}
+.pd-price-old{font-size:15px;color:#b5b5bf;text-decoration:line-through;}
+.pd-save{
+  font-size:13px;
+  color:var(--ok);
+  margin:0 0 20px;
+  font-weight:600;
+}
+
+.pd-block{margin-bottom:20px;}
+.pd-block-label{
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+  margin:0 0 10px;
+}
+.pd-variants{display:flex;gap:10px;flex-wrap:wrap;}
+.pd-variant{
+  border:1.5px solid var(--line);
+  background:#fff;
+  color:var(--text);
+  padding:10px 20px;
+  border-radius:var(--radius-sm);
+  font-size:13.5px;
+  font-weight:600;
+  transition:border-color .15s ease, color .15s ease, background .15s ease;
+}
+.pd-variant:hover{border-color:#c7c7d1;}
+.pd-variant.is-selected{
+  border-color:var(--accent);
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+
+.pd-qty-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:24px;
+}
+.pd-qty-control{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+}
+.pd-qty-control button{
+  width:38px;height:38px;
+  border:none;
+  background:var(--mist);
+  font-size:17px;
+  font-weight:700;
+  color:var(--text);
+  transition:background .15s ease;
+}
+.pd-qty-control button:hover{background:var(--mist-dark);}
+.pd-qty-control input{
+  width:48px;
+  height:38px;
+  border:none;
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+  text-align:center;
+  font-size:14px;
+  font-weight:700;
+  font-family:inherit;
+  color:var(--text);
+}
+.pd-stock-note{font-size:12.5px;color:var(--text-muted);}
+
+.pd-actions{
+  display:flex;
+  gap:12px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.pd-btn{
+  flex:1;
+  min-width:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:15px 22px;
+  border-radius:var(--radius-sm);
+  font-size:14.5px;
+  font-weight:700;
+  border:none;
+  transition:background .15s ease, opacity .15s ease;
+}
+.pd-btn svg{width:18px;height:18px;}
+.pd-btn-addcart{background:var(--accent);color:#fff;}
+.pd-btn-addcart:hover{background:var(--accent-dark);}
+.pd-btn-buynow{background:var(--ink);color:#fff;}
+.pd-btn-buynow:hover{background:var(--ink-soft);}
+.pd-btn:disabled{background:#d8d8e0;color:#9d9da7;cursor:not-allowed;}
+.pd-btn:disabled:hover{background:#d8d8e0;}
+
+.pd-delivery-note{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:var(--text-muted);
+}
+.pd-delivery-note svg{width:15px;height:15px;color:var(--ok);flex-shrink:0;}
+
+/* ---------- TABS: mô tả / đánh giá ---------- */
+.pd-tabs{margin-top:44px;}
+.pd-tab-nav{
+  display:flex;
+  gap:4px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:22px;
+}
+.pd-tab-btn{
+  padding:13px 22px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text-muted);
+  border:none;
+  background:none;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  transition:color .15s ease, border-color .15s ease;
+}
+.pd-tab-btn.is-active{color:var(--text);border-color:var(--accent);}
+.pd-tab-panel{display:none;font-size:14px;line-height:1.7;color:var(--text);}
+.pd-tab-panel.is-active{display:block;}
+
+.pd-desc-wrap{
+  position:relative;
+  max-height:220px;
+  overflow:hidden;
+  transition:max-height .3s ease;
+}
+.pd-desc-wrap::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:60px;
+  background:linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.pd-desc-wrap.is-expanded{
+  max-height:none;
+}
+.pd-desc-wrap.is-expanded::after{
+  opacity:0;
+}
+.pd-desc-toggle{
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 16px;
+  border:1px solid var(--border, #ddd);
+  border-radius:6px;
+  background:#fff;
+  color:var(--brand, #c0392b);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+.pd-desc-toggle:hover{
+  background:#f7f7f7;
+}
+
+.pd-review-summary{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:22px;
+  background:var(--mist);
+  border-radius:var(--radius-lg);
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+.pd-review-score{text-align:center;}
+.pd-review-score .num{font-family:'Playfair Display',serif;font-size:38px;font-weight:800;color:var(--text);}
+.pd-review-score .pd-stars{justify-content:center;margin:4px 0;}
+.pd-review-score .count{font-size:12.5px;color:var(--text-muted);}
+
+.pd-review-item{
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.pd-review-item:last-child{border-bottom:none;}
+.pd-review-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.pd-review-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+}
+.pd-review-name{font-size:13.5px;font-weight:700;color:var(--text);}
+.pd-review-date{font-size:12px;color:var(--text-muted);}
+.pd-review-text{font-size:13.5px;color:var(--text);line-height:1.6;margin:0;}
+
+/* Viết đánh giá */
+.pd-review-cta{
+  background:var(--mist);
+  border-radius:var(--radius-md);
+  padding:18px 20px;
+  margin-bottom:22px;
+  text-align:center;
+}
+.pd-review-cta p{margin:0 0 10px;font-size:13.5px;color:var(--text-muted);}
+
+.pd-review-form{
+  background:var(--mist);
+  border-radius:var(--radius-md);
+  padding:18px 20px;
+  margin-bottom:22px;
+}
+.pd-review-form textarea{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:11px 13px;
+  font-size:14px;
+  font-family:inherit;
+  resize:vertical;
+  margin-top:10px;
+  background:#fff;
+}
+.pd-star-picker{display:flex;gap:4px;}
+.pd-star-btn{
+  border:none;background:none;padding:2px;
+  color:#d8d8e0;
+  transition:color .12s ease;
+}
+.pd-star-btn svg{width:24px;height:24px;}
+.pd-star-btn.is-active{color:#f5a623;}
+
+/* ---------- SẢN PHẨM LIÊN QUAN ---------- */
+.pd-related{margin-top:48px;}
+.pd-related-title{
+  font-family:'Playfair Display',serif;
+  font-weight:800;
+  font-size:22px;
+  color:var(--text);
+  margin:0 0 18px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .pd-layout{grid-template-columns:1fr;}
+  .pd-thumbs{flex-direction:row;order:2;}
+  .pd-thumb{width:70px;flex-shrink:0;}
+}
+@media (max-width:520px){
+  .pd-actions{flex-direction:column;}
+  .pd-btn{min-width:0;}
+}
