@@ -31,27 +31,40 @@ public class ReviewServlet extends HttpServlet {
         }
 
         try {
-            // Mỗi khách chỉ đánh giá 1 lần / sản phẩm, tránh spam
+            // Chống spam #1: chỉ khách đã MUA và đơn đã COMPLETED mới được đánh giá (verified purchase)
+            if (!rSV.hasPurchased(productID, user.getId())) {
+                response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "&reviewError=notpurchased#tab-review");
+                return;
+            }
+
+            // Chống spam #2: mỗi khách chỉ đánh giá 1 lần / sản phẩm
             if (rSV.hasReviewed(productID, user.getId())) {
-                response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "&reviewError=duplicate");
+                response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "&reviewError=duplicate#tab-review");
                 return;
             }
 
             int rating = Integer.parseInt(request.getParameter("rating"));
             String comment = request.getParameter("comment");
 
+            // Không tin tưởng validate phía client (thuộc tính "required" có thể bị bỏ qua/sửa) ->
+            // luôn kiểm tra lại nội dung không rỗng/toàn khoảng trắng ở server.
+            if (comment == null || comment.trim().isEmpty()) {
+                response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "&reviewError=empty#tab-review");
+                return;
+            }
+
             Review r = new Review();
             r.setProductID(productID);
             r.setCustomerID(user.getId());
             r.setRating(Math.max(1, Math.min(5, rating))); // Ép về đúng khoảng 1-5 phòng khi bị sửa tay trên form
-            r.setComment(comment);
+            r.setComment(comment.trim());
             rSV.add(r);
 
             response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "#tab-review");
 
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "&reviewError=1");
+            response.sendRedirect(request.getContextPath() + "/product-detail.jsp?id=" + productID + "&reviewError=1#tab-review");
         }
     }
 }

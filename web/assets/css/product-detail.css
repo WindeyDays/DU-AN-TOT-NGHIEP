@@ -248,6 +248,42 @@
   background:#f7f7f7;
 }
 
+.pd-review-alert{
+  background:#fff3cd;
+  color:#856404;
+  border:1px solid #ffe08a;
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:13.5px;
+  margin-bottom:14px;
+}
+
+.pd-review-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:18px;
+}
+.pd-filter-btn{
+  padding:6px 14px;
+  border:1px solid var(--border, #ddd);
+  border-radius:20px;
+  background:#fff;
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.pd-filter-btn:hover{
+  background:#f7f7f7;
+}
+.pd-filter-btn.is-active{
+  background:var(--brand, #c0392b);
+  border-color:var(--brand, #c0392b);
+  color:#fff;
+}
+
 .pd-review-summary{
   display:flex;
   align-items:center;

@@ -14,6 +14,8 @@
     int soldCount = 0;
     List<Product> relatedProducts = new ArrayList<>();
     boolean alreadyReviewed = false;
+    boolean pdHasPurchased = false;
+    java.util.Map<Integer, Integer> ratingCounts = new java.util.HashMap<>();
     BigDecimal pdDiscountPercent = null;
     BigDecimal pdDiscountedPrice = null;
 
@@ -31,6 +33,7 @@
             double[] stats = rSVd.getAverageAndCount(productID);
             avgRating = stats[0];
             reviewCount = (int) stats[1];
+            ratingCounts = rSVd.getRatingCounts(productID);
 
             // Sản phẩm đang nằm trong đợt Flash Sale ACTIVE thì hiển thị giá đã giảm —
             // khớp với giá sẽ tính tiền thật lúc đặt hàng (Services.OrderServices).
@@ -42,6 +45,7 @@
 
             if (pdUser != null) {
                 alreadyReviewed = rSVd.hasReviewed(productID, pdUser.getId());
+                pdHasPurchased = rSVd.hasPurchased(productID, pdUser.getId());
             }
 
             for (Product rp : pSVd.getFeaturedByCategory(product.getCategoryID(), 6)) {
@@ -217,8 +221,27 @@
       </div>
       <% } %>
 
+      <%
+        String reviewError = request.getParameter("reviewError");
+        if (reviewError != null) {
+      %>
+        <div class="pd-review-alert">
+          <%
+            if ("duplicate".equals(reviewError)) {
+          %>Bạn đã đánh giá sản phẩm này rồi.
+          <% } else if ("notpurchased".equals(reviewError)) { %>
+            Bạn cần mua và nhận sản phẩm này (đơn hàng ở trạng thái "Hoàn tất") mới có thể đánh giá.
+          <% } else if ("empty".equals(reviewError)) { %>
+            Nội dung đánh giá không được để trống.
+          <% } else { %>
+            Gửi đánh giá thất bại, vui lòng thử lại.
+          <% } %>
+        </div>
+      <% } %>
+
       <!-- ============================================================
-           FORM VIẾT ĐÁNH GIÁ — chỉ hiện khi đã đăng nhập và chưa từng đánh giá
+           FORM VIẾT ĐÁNH GIÁ — chỉ hiện khi đã đăng nhập, đã mua (đơn COMPLETED)
+           và chưa từng đánh giá sản phẩm này (chống đánh giá ảo / trùng lặp).
       ============================================================ -->
       <% if (pdUser == null) { %>
         <div class="pd-review-cta">
@@ -228,6 +251,10 @@
       <% } else if (alreadyReviewed) { %>
         <div class="pd-review-cta">
           <p>Bạn đã đánh giá sản phẩm này rồi. Cảm ơn bạn đã chia sẻ trải nghiệm!</p>
+        </div>
+      <% } else if (!pdHasPurchased) { %>
+        <div class="pd-review-cta">
+          <p>Chỉ khách đã mua và nhận sản phẩm này (đơn hàng "Hoàn tất") mới có thể đánh giá, nhằm đảm bảo đánh giá thật.</p>
         </div>
       <% } else { %>
         <form class="pd-review-form" action="${pageContext.request.contextPath}/ReviewServlet" method="post">
@@ -247,16 +274,33 @@
       <% } %>
 
       <!-- ============================================================
-           DANH SÁCH ĐÁNH GIÁ THẬT
+           BỘ LỌC ĐÁNH GIÁ THEO SỐ SAO
+      ============================================================ -->
+      <% if (reviewCount > 0) { %>
+      <div class="pd-review-filters" id="pdReviewFilters">
+        <button type="button" class="pd-filter-btn is-active" data-filter="0">Tất cả (<%= reviewCount %>)</button>
+        <% for (int s = 5; s >= 1; s--) {
+             int c = ratingCounts.getOrDefault(s, 0);
+             if (c == 0) continue;
+        %>
+        <button type="button" class="pd-filter-btn" data-filter="<%= s %>"><%= s %> sao (<%= c %>)</button>
+        <% } %>
+      </div>
+      <% } %>
+
+      <!-- ============================================================
+           DANH SÁCH ĐÁNH GIÁ THẬT — mặc định chỉ hiện 5 đánh giá đầu,
+           bấm "Xem thêm đánh giá" để hiện hết (xem product-detail.js).
       ============================================================ -->
       <% if (reviews.isEmpty()) { %>
         <p style="color:#9d9da7;font-size:13.5px;margin-top:18px;">Chưa có đánh giá nào cho sản phẩm này. Hãy là người đầu tiên đánh giá!</p>
       <% } %>
+      <div id="pdReviewList">
       <% for (Review r : reviews) {
            String initial = (r.getCustomerName() != null && !r.getCustomerName().isEmpty())
                    ? r.getCustomerName().substring(0, 1).toUpperCase() : "?";
       %>
-      <div class="pd-review-item">
+      <div class="pd-review-item" data-rating="<%= r.getRating() %>">
         <div class="pd-review-head">
           <div class="pd-review-avatar"><%= initial %></div>
           <div>
@@ -273,6 +317,11 @@
         </div>
         <p class="pd-review-text"><%= r.getComment() %></p>
       </div>
+      <% } %>
+      </div>
+      <% if (reviewCount > 5) { %>
+      <button type="button" class="pd-desc-toggle" id="pdReviewMoreBtn" style="margin-top:14px;">Xem thêm đánh giá</button>
+      <p id="pdReviewEmptyFilter" style="display:none;color:#9d9da7;font-size:13.5px;margin-top:18px;">Không có đánh giá nào ở mức sao này.</p>
       <% } %>
     </div>
   </div>

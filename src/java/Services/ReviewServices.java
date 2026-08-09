@@ -80,6 +80,42 @@ public class ReviewServices {
         }
     }
 
+    // Chống spam đánh giá "ảo" (verified purchase): khách chỉ được đánh giá sản phẩm nếu có ít
+    // nhất 1 đơn hàng CHỨA sản phẩm này và đơn đó đã ở trạng thái COMPLETED (đã giao/nhận hàng
+    // thành công). Chặn trường hợp tài khoản chưa từng mua vẫn vào đánh giá bừa.
+    public boolean hasPurchased(int productID, int customerID) throws Exception {
+        String sql = "SELECT 1 FROM ORDERS o " +
+                "INNER JOIN ORDER_DETAIL od ON o.OrderID = od.OrderID " +
+                "WHERE o.CustomerID = ? AND od.ProductID = ? AND o.OrderStatus = 'COMPLETED'";
+        try (Connection con = getConnection();
+             PreparedStatement stm = con.prepareStatement(sql)) {
+            stm.setInt(1, customerID);
+            stm.setInt(2, productID);
+            try (ResultSet rs = stm.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    // Đếm số lượng đánh giá theo từng mức sao (1-5) của 1 sản phẩm, dùng để hiển thị
+    // bộ lọc "5 sao (12) / 4 sao (3) / ..." ở tab đánh giá. Mức sao nào không có đánh giá
+    // thì không có trong map (get() trả 0 mặc định ở phía gọi).
+    public java.util.Map<Integer, Integer> getRatingCounts(int productID) throws Exception {
+        String sql = "SELECT Rating, COUNT(*) AS total FROM PRODUCT_REVIEW " +
+                "WHERE ProductID = ? GROUP BY Rating";
+        java.util.Map<Integer, Integer> counts = new java.util.HashMap<>();
+        try (Connection con = getConnection();
+             PreparedStatement stm = con.prepareStatement(sql)) {
+            stm.setInt(1, productID);
+            try (ResultSet rs = stm.executeQuery()) {
+                while (rs.next()) {
+                    counts.put(rs.getInt("Rating"), rs.getInt("total"));
+                }
+            }
+        }
+        return counts;
+    }
+
     public void add(Review r) throws Exception {
         String sql = "INSERT INTO PRODUCT_REVIEW(ProductID, CustomerID, Rating, Comment, ReviewDate) "
                 + "VALUES (?, ?, ?, ?, GETDATE())";

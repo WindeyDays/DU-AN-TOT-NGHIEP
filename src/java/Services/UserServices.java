@@ -1,7 +1,7 @@
 package Services;
 
 import Models.Users;
-import Utils.PasswordUtil;
+import Util.PasswordUtil;
 
 import java.sql.*;
 import java.util.ArrayList;

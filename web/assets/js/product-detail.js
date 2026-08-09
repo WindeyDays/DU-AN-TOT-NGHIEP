@@ -57,4 +57,53 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // --- Bộ lọc đánh giá theo số sao + "Xem thêm đánh giá" (mặc định chỉ hiện 5) ---
+  const reviewList = document.getElementById('pdReviewList');
+  if (reviewList) {
+    const allItems = Array.from(reviewList.querySelectorAll('.pd-review-item'));
+    const filterBar = document.getElementById('pdReviewFilters');
+    const moreBtn = document.getElementById('pdReviewMoreBtn');
+    const emptyFilterMsg = document.getElementById('pdReviewEmptyFilter');
+    const PAGE_SIZE = 5;
+    let currentFilter = 0; // 0 = Tất cả
+    let visibleCount = PAGE_SIZE;
+
+    function renderReviews() {
+      const matched = allItems.filter((el) =>
+        currentFilter === 0 || parseInt(el.getAttribute('data-rating'), 10) === currentFilter);
+
+      allItems.forEach((el) => { el.style.display = 'none'; });
+      matched.slice(0, visibleCount).forEach((el) => { el.style.display = ''; });
+
+      if (moreBtn) {
+        moreBtn.style.display = matched.length > visibleCount ? 'inline-block' : 'none';
+      }
+      if (emptyFilterMsg) {
+        emptyFilterMsg.style.display = matched.length === 0 ? 'block' : 'none';
+      }
+    }
+
+    if (filterBar) {
+      const filterBtns = filterBar.querySelectorAll('.pd-filter-btn');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentFilter = parseInt(btn.getAttribute('data-filter'), 10);
+          visibleCount = PAGE_SIZE; // đổi bộ lọc thì reset lại số lượng hiện
+          renderReviews();
+        });
+      });
+    }
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        visibleCount += PAGE_SIZE;
+        renderReviews();
+      });
+    }
+
+    renderReviews();
+  }
 });
